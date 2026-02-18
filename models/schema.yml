@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_sales_data
+    description: "Staging layer with strict type casting. If amount is not numeric-clean, it fails fast."
+    columns:
+      - name: order_id
+        description: "Order identifier (assumed unique at order grain)."
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests: [not_null]
+      - name: order_date
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
+
+  - name: total_sales_per_customer
+    description: "Total sales amount aggregated at customer level."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: total_sales
+        tests: [not_null]
+
+  - name: orders_per_month
+    description: "Count of orders aggregated by month."
+    columns:
+      - name: month
+        tests:
+          - not_null
+          - unique
+      - name: order_count
+        tests: [not_null]
+
+  - name: orders_per_month_incremental
+    description: "Incremental monthly order counts with a 2-month lookback window to handle late-arriving data."
+    columns:
+      - name: month
+        tests:
+          - not_null
+          - unique
+      - name: order_count
+        tests: [not_null]
